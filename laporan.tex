@@ -1,0 +1,482 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% ==========================================
+% PACKAGES
+% ==========================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{array}
+
+% ==========================================
+% PAGE CONFIGURATION
+% ==========================================
+
+\geometry{
+    a4paper,
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% ==========================================
+% TITLE INFORMATION
+% ==========================================
+
+\title{
+    \textbf{
+    Estimasi Momen Inersia Benda Tegar
+    Berdasarkan Periode Osilasi Bandul Fisika
+    melalui Simulasi
+    }
+}
+
+\author{
+    Nama Penulis\\
+    Program Studi\\
+    Institusi
+}
+
+\date{\today}
+
+% ==========================================
+% DOCUMENT
+% ==========================================
+
+\begin{document}
+
+\maketitle
+
+% ==========================================
+% ABSTRACT
+% ==========================================
+
+\begin{abstract}
+
+Tuliskan latar belakang singkat mengenai dinamika rotasi
+dan momen inersia, tujuan penelitian, metode simulasi
+menggunakan Phyron, pengolahan data menggunakan GNUplot,
+serta perbandingan hasil simulasi dengan perhitungan
+teoretis dan data eksperimen dari penelitian terdahulu.
+
+Tuliskan hasil kuantitatif utama dan kesimpulan penelitian
+setelah simulasi selesai dilakukan.
+
+\end{abstract}
+
+\noindent
+\textbf{Kata kunci:}
+Dinamika Rotasi, Bandul Fisika, Momen Inersia,
+Teorema Sumbu Sejajar, Simulasi.
+
+% ==========================================
+% I. PENDAHULUAN
+% ==========================================
+
+\section{Pendahuluan}
+
+\subsection{Latar Belakang}
+
+Dinamika rotasi merupakan salah satu kajian dalam
+mekanika klasik yang menjelaskan gerak benda berdasarkan
+pengaruh torsi dan distribusi massa terhadap sumbu rotasi.
+Salah satu besaran penting dalam kajian ini adalah
+momen inersia, yaitu ukuran kelembaman suatu benda
+terhadap perubahan gerak rotasi.
+
+Besarnya momen inersia tidak hanya dipengaruhi oleh
+massa benda, tetapi juga oleh distribusi massa terhadap
+sumbu rotasinya. Oleh karena itu, suatu benda dapat
+memiliki nilai momen inersia yang berbeda ketika
+ditinjau terhadap sumbu rotasi yang berbeda.
+
+Dalam menentukan momen inersia terhadap suatu sumbu,
+salah satu pendekatan yang dapat digunakan adalah
+Teorema Sumbu Sejajar (Parallel Axis Theorem).
+Teorema ini menghubungkan momen inersia benda terhadap
+sumbu yang melalui pusat massa dengan momen inersia
+terhadap sumbu lain yang sejajar.
+
+Meskipun demikian, penentuan momen inersia juga dapat
+dikaji melalui karakteristik gerak benda, salah satunya
+melalui fenomena osilasi pada bandul fisika.
+
+Bandul fisika merupakan sistem benda tegar yang
+berosilasi terhadap suatu titik tumpu akibat pengaruh
+gaya gravitasi. Berbeda dengan bandul sederhana yang
+menganggap massa terkonsentrasi pada satu titik,
+bandul fisika memperhitungkan distribusi massa benda
+melalui momen inersia.
+
+Berdasarkan persamaan periode bandul fisika, perubahan
+posisi titik tumpu terhadap pusat massa akan memengaruhi
+momen inersia sekaligus karakteristik periode osilasinya.
+Hubungan tersebut memberikan kemungkinan untuk
+mengestimasi momen inersia suatu benda berdasarkan
+pengamatan periode ayunannya.
+
+Dalam penelitian ini, fenomena bandul fisika dikaji
+melalui pendekatan simulasi untuk menganalisis hubungan
+antara posisi titik tumpu, periode osilasi, dan momen
+inersia benda. Simulasi dilakukan menggunakan perangkat
+lunak Phyron, sedangkan data hasil simulasi diolah dan
+divisualisasikan menggunakan GNUplot.
+
+Untuk mengevaluasi hasil pemodelan, data simulasi
+selanjutnya dibandingkan dengan hasil perhitungan
+berdasarkan persamaan teoretis serta data eksperimen
+dari penelitian terdahulu yang relevan.
+
+\subsection{Rumusan Masalah}
+
+Berdasarkan latar belakang yang telah diuraikan,
+rumusan masalah dalam penelitian ini adalah:
+
+\begin{enumerate}
+    \item Bagaimana pengaruh perubahan jarak titik tumpu
+    terhadap pusat massa terhadap periode osilasi
+    bandul fisika?
+
+    \item Bagaimana momen inersia terhadap pusat massa
+    dapat diestimasi berdasarkan karakteristik
+    periode osilasi bandul fisika?
+
+    \item Bagaimana kesesuaian hasil simulasi terhadap
+    perhitungan teoretis berdasarkan Teorema
+    Sumbu Sejajar?
+
+    \item Bagaimana tingkat kesesuaian hasil simulasi
+    dengan data eksperimen dari penelitian
+    terdahulu yang relevan?
+\end{enumerate}
+
+\subsection{Tujuan Penelitian}
+
+Penelitian ini bertujuan untuk:
+
+\begin{enumerate}
+    \item Menganalisis pengaruh jarak titik tumpu
+    terhadap periode osilasi bandul fisika.
+
+    \item Mengestimasi momen inersia pusat massa
+    berdasarkan periode osilasi.
+
+    \item Mengevaluasi kesesuaian hasil simulasi
+    dengan model teoretis.
+
+    \item Membandingkan hasil simulasi dengan data
+    eksperimen dari penelitian terdahulu.
+\end{enumerate}
+
+% ==========================================
+% II. LANDASAN TEORI
+% ==========================================
+
+\section{Landasan Teori}
+
+\subsection{Dinamika Rotasi dan Momen Inersia}
+
+Jelaskan konsep dasar dinamika rotasi, torsi,
+percepatan sudut, dan momen inersia.
+
+Untuk sistem partikel:
+
+\begin{equation}
+    I = \sum_i m_i r_i^2
+\end{equation}
+
+Untuk distribusi massa kontinu:
+
+\begin{equation}
+    I = \int r^2 \, dm
+\end{equation}
+
+\subsection{Bandul Fisika}
+
+Jelaskan definisi bandul fisika, pusat massa,
+titik tumpu, dan asumsi model sudut kecil.
+
+Persamaan gerak rotasi:
+
+\begin{equation}
+    I\ddot{\theta} + mgd\sin\theta = 0
+\end{equation}
+
+Untuk sudut kecil:
+
+\begin{equation}
+    \sin\theta \approx \theta
+\end{equation}
+
+Sehingga:
+
+\begin{equation}
+    \ddot{\theta} + \frac{mgd}{I}\theta = 0
+\end{equation}
+
+Persamaan periode bandul fisika:
+
+\begin{equation}
+    T = 2\pi\sqrt{\frac{I}{mgd}}
+\end{equation}
+
+\subsection{Teorema Sumbu Sejajar}
+
+Teorema Sumbu Sejajar dinyatakan sebagai:
+
+\begin{equation}
+    I_O = I_{CM} + md^2
+\end{equation}
+
+Substitusi ke persamaan periode:
+
+\begin{equation}
+    T = 2\pi
+    \sqrt{
+    \frac{I_{CM}+md^2}{mgd}
+    }
+\end{equation}
+
+\subsection{Estimasi Momen Inersia Berdasarkan Periode}
+
+Persamaan periode dapat disusun ulang untuk
+memperoleh momen inersia terhadap titik tumpu:
+
+\begin{equation}
+    I_O = \frac{T^2mgd}{4\pi^2}
+\end{equation}
+
+Dengan Teorema Sumbu Sejajar:
+
+\begin{equation}
+    I_{CM} =
+    \frac{T^2mgd}{4\pi^2} - md^2
+\end{equation}
+
+\subsection{Penelitian Terdahulu}
+
+Uraikan penelitian eksperimen yang menjadi acuan
+perbandingan. Jelaskan metode, objek, parameter,
+dan hasil yang relevan.
+
+% ==========================================
+% III. METODOLOGI PENELITIAN
+% ==========================================
+
+\section{Metodologi Penelitian}
+
+\subsection{Jenis dan Pendekatan Penelitian}
+
+Jelaskan bahwa penelitian menggunakan pendekatan
+kuantitatif berbasis simulasi dan analisis data.
+
+\subsection{Perangkat Lunak dan Instrumen}
+
+Perangkat lunak yang digunakan dalam penelitian:
+
+\begin{itemize}
+    \item Phyron: pemodelan dan simulasi fenomena
+    bandul fisika.
+    
+    \item GNUplot: pengolahan dan visualisasi
+    data simulasi.
+    
+    \item LaTeX: penyusunan dokumen penelitian.
+\end{itemize}
+
+\subsection{Pemodelan Matematis}
+
+Jelaskan bentuk benda, sistem koordinat,
+titik tumpu, pusat massa, dan asumsi
+yang digunakan dalam simulasi.
+
+\subsection{Parameter dan Variabel Penelitian}
+
+Parameter yang digunakan dalam simulasi
+ditampilkan pada Tabel~\ref{tab:parameter}.
+
+\begin{table}[H]
+\centering
+\caption{Parameter Simulasi}
+\label{tab:parameter}
+
+\begin{tabular}{ccc}
+\toprule
+Parameter & Simbol & Satuan \\
+\midrule
+Massa benda & $m$ & kg \\
+Panjang benda & $L$ & m \\
+Jarak titik tumpu & $d$ & m \\
+Gravitasi & $g$ & m/s$^2$ \\
+Sudut awal & $\theta_0$ & rad \\
+Momen inersia & $I$ & kg m$^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prosedur Simulasi Phyron}
+
+Jelaskan tahapan pembuatan model, konfigurasi
+parameter, pelaksanaan simulasi, dan metode
+pengambilan data.
+
+\subsection{Pengolahan Data Menggunakan GNUplot}
+
+Jelaskan format data, variabel yang dianalisis,
+serta metode visualisasi grafik.
+
+\subsection{Metode Validasi dan Perbandingan Data}
+
+Perbandingan dilakukan antara hasil simulasi,
+hasil perhitungan teoretis, dan data eksperimen
+dari penelitian terdahulu.
+
+Persentase galat dapat dihitung menggunakan:
+
+\begin{equation}
+    \text{Galat}(\%) =
+    \left|
+    \frac{X_{\text{sim}}-X_{\text{ref}}}
+    {X_{\text{ref}}}
+    \right|\times 100\%
+\end{equation}
+
+% ==========================================
+% IV. HASIL DAN PEMBAHASAN
+% ==========================================
+
+\section{Hasil dan Pembahasan}
+
+\subsection{Hasil Pemodelan}
+
+Tampilkan model matematis dan konfigurasi
+sistem yang digunakan dalam simulasi.
+
+\subsection{Hasil Simulasi Phyron}
+
+Tampilkan dokumentasi simulasi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {figures/simulasi-phyron.png}
+    \caption{Dokumentasi Simulasi Bandul Fisika}
+    \label{fig:phyron}
+\end{figure}
+
+\subsection{Visualisasi Data GNUplot}
+
+Tampilkan grafik hubungan jarak titik tumpu
+terhadap periode osilasi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {figures/grafik-periode.png}
+    \caption{Hubungan Jarak Titik Tumpu
+    terhadap Periode Osilasi}
+    \label{fig:periode}
+\end{figure}
+
+\subsection{Perbandingan dengan Hasil Teoretis}
+
+Sajikan perbandingan hasil simulasi dengan
+hasil perhitungan matematis.
+
+\subsection{Perbandingan dengan Data Eksperimen Jurnal}
+
+Sajikan data eksperimen dari penelitian terdahulu
+dan bandingkan dengan hasil simulasi.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan Hasil Simulasi dan Data Jurnal}
+\label{tab:comparison}
+
+\begin{tabular}{cccc}
+\toprule
+Parameter & Teori & Simulasi & Jurnal \\
+\midrule
+Periode (s) & ... & ... & ... \\
+Momen Inersia & ... & ... & ... \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analisis Galat dan Pembahasan}
+
+Analisis perbedaan hasil, sumber galat,
+pengaruh asumsi model, dan keterbatasan
+simulasi.
+
+% ==========================================
+% V. PENUTUP
+% ==========================================
+
+\section{Kesimpulan dan Saran}
+
+\subsection{Kesimpulan}
+
+Tuliskan kesimpulan berdasarkan hasil analisis
+dan jawaban terhadap rumusan masalah.
+
+\subsection{Saran}
+
+Tuliskan keterbatasan penelitian serta
+pengembangan yang dapat dilakukan selanjutnya.
+
+% ==========================================
+% REFERENCES
+% ==========================================
+
+\bibliographystyle{ieeetr}
+\bibliography{referensi}
+
+% ==========================================
+% APPENDIX
+% ==========================================
+
+\appendix
+
+\section{Dokumentasi Lengkap Simulasi Phyron}
+
+Lampirkan dokumentasi dan konfigurasi simulasi.
+
+\section{Kode GNUplot}
+
+Lampirkan kode yang digunakan untuk menghasilkan
+grafik penelitian.
+
+\section{Data Hasil Simulasi}
+
+Lampirkan data mentah hasil simulasi.
+
+\section{Data Penelitian Terdahulu}
+
+Lampirkan data jurnal yang digunakan sebagai
+pembanding.
+
+\end{document}
