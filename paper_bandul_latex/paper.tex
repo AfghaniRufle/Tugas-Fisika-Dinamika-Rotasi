@@ -1,0 +1,473 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{float}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Analisis Teorema Sumbu Sejajar pada Bandul Fisis melalui Simulasi Numerik Berbasis Python}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Sadewa Putra Subekti}
+\IEEEauthorblockA{\textit{Student of Department of Instrumentation Engineering} \\
+\textit{Faculty of Vocational Studies} \\
+\textit{Institut Teknologi Sepuluh Nopember} \\
+Surabaya, Indonesia \\
+Sadewaaaa76@gmail.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Muhammad Afghani Rizky Fauzy}
+\IEEEauthorblockA{\textit{Student of Department of Instrumentation Engineering} \\
+\textit{Faculty of Vocational Studies} \\
+\textit{Institut Teknologi Sepuluh Nopember} \\
+Surabaya, Indonesia \\
+delta.sukandar@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Penelitian ini bertujuan untuk menganalisis penerapan teorema sumbu sejajar pada sistem bandul fisis melalui simulasi numerik berbasis Python serta mengevaluasi kesesuaian hasil simulasi dengan data eksperimen. Model bandul fisis yang digunakan terdiri atas sebuah batang homogen dan dua massa tambahan berbentuk washer. Analisis dilakukan dengan memvariasikan posisi poros untuk mengetahui pengaruhnya terhadap jarak pusat massa, momen inersia, dan periode osilasi. Perhitungan periode teoretis menggunakan pendekatan sudut kecil, sedangkan simulasi gerak numerik menggunakan metode Runge--Kutta orde empat (RK4) berdasarkan persamaan gerak nonlinier. Hasil perhitungan dan simulasi dibandingkan dengan 25 data eksperimen dari penelitian Kladivov\'{a} dan Mucha (2014). Evaluasi kesesuaian dilakukan menggunakan rata-rata persentase kesalahan dan Root Mean Square Error (RMSE). Hasil penelitian menunjukkan bahwa rata-rata persentase kesalahan perhitungan teoretis sebesar 0,3664\%, sedangkan simulasi RK4 sebesar 0,2976\%. Nilai RMSE yang diperoleh masing-masing sebesar 0,006648~s untuk perhitungan teoretis dan 0,005763~s untuk simulasi RK4. Hasil tersebut menunjukkan bahwa simulasi RK4 memiliki penyimpangan yang lebih kecil terhadap data eksperimen dibandingkan perhitungan teoretis pada 25 posisi poros yang dianalisis. Selain itu, hasil analisis memperlihatkan hubungan antara kuadrat jarak poros terhadap pusat massa dan momen inersia yang sesuai dengan teorema sumbu sejajar. Dengan demikian, simulasi Python dapat digunakan untuk menganalisis karakteristik osilasi bandul fisis serta memperlihatkan penerapan teorema sumbu sejajar.
+\end{abstract}
+
+\begin{IEEEkeywords}
+bandul fisis, teorema sumbu sejajar, momen inersia, Runge--Kutta orde empat, simulasi Python.
+\end{IEEEkeywords}
+
+\section{Pendahuluan}
+
+Bandul fisis adalah bandul yang dalam perhitungannya memakai inersia, dikarenakan pemodelannya tidak seperti bandul matematis yang menganggap massa terkonsentrasi pada satu titik; dalam bandul fisis massa yang terdistribusi di sepanjang benda dimasukkan dalam kalkulasi pemodelannya. Periode osilasi bandul fisis bergantung pada massa, distribusi massa, percepatan gravitasi, dan jarak poros putar dari pusat massa.
+
+Konsep kunci untuk menganalisis sistem ini adalah teorema sumbu sejajar (teorema Steiner). Teorema ini menghubungkan momen inersia terhadap sumbu yang melalui pusat massa dengan momen inersia terhadap sumbu lain yang sejajar dan berjarak $d$ darinya, yaitu $I = I_{\mathrm{cm}} + md^{2}$. Menggunakan teorema Steiner, pengaruh perubahan inersia akan berpengaruh pada periode osilasi bandul yang dihitung, sehingga cocok untuk sistem eksperimen pengamatan sifat dari penerapan teorema sumbu sejajar.
+
+Penelitian ini menggunakan 25 pasangan data posisi poros dan periode osilasi yang dilaporkan dalam penelitian Kladivov\'{a} dan Mucha (2014) sebagai data eksperimen pembanding~\cite{kladivova2014}. Parameter fisik batang dan dua massa tambahan berbentuk washer ditentukan secara terpisah untuk membangun model simulasi. Perhitungan teoretis menggunakan persamaan periode bandul fisis dengan pendekatan sudut kecil, sedangkan simulasi numerik menyelesaikan persamaan gerak nonlinier menggunakan metode Runge--Kutta orde empat (RK4) dalam Python. Kedua pendekatan tersebut digunakan untuk membandingkan periode hasil model dengan data eksperimen sekaligus mengamati karakteristik gerak tanpa membatasi simpangan pada sudut kecil.
+
+Selain membandingkan periode terhadap posisi poros, penelitian ini menganalisis: (1)~hubungan momen inersia terhadap kuadrat jarak poros dari pusat massa; (2)~perubahan simpangan sudut terhadap waktu; dan (3)~persentase kesalahan hasil perhitungan terhadap data eksperimen. Simulasi ini dapat memvariasikan posisi poros dan sudut awal untuk melihat pengaruh keduanya terhadap hasil periodenya.
+
+\subsection{Rumusan Masalah}
+
+\begin{enumerate}
+\item Bagaimana pengaruh perubahan posisi poros putar terhadap momen inersia dan periode osilasi bandul fisis?
+\item Bagaimana penerapan teorema sumbu sejajar dalam menentukan momen inersia bandul fisis terhadap berbagai posisi poros?
+\item Bagaimana kesesuaian hasil perhitungan teoretis dan simulasi numerik menggunakan metode RK4 terhadap data eksperimen Kladivov\'{a} dan Mucha (2014)?
+\item Bagaimana karakteristik perubahan simpangan sudut terhadap waktu berdasarkan simulasi numerik bandul fisis?
+\item Bagaimana pengaruh variasi sudut awal dan posisi poros terhadap periode osilasi bandul fisis berdasarkan hasil simulasi?
+\end{enumerate}
+
+\subsection{Tujuan Penelitian}
+
+\begin{enumerate}
+\item Menganalisis pengaruh perubahan posisi poros putar terhadap momen inersia dan periode osilasi bandul fisis.
+\item Menerapkan teorema sumbu sejajar untuk menghitung momen inersia bandul fisis pada berbagai posisi poros.
+\item Membandingkan hasil perhitungan teoretis dan simulasi numerik menggunakan metode RK4 dengan data eksperimen Kladivov\'{a} dan Mucha (2014).
+\end{enumerate}
+
+\subsection{Manfaat Penelitian}
+
+Penelitian ini diharapkan dapat memberikan manfaat dalam memahami penerapan teorema sumbu sejajar pada sistem bandul fisis, khususnya hubungan antara posisi poros putar, momen inersia, dan periode osilasi. Selain itu, penelitian ini dapat menjadi sarana pembelajaran dalam menghubungkan konsep mekanika klasik dengan metode komputasi melalui simulasi menggunakan Python. Hasil perbandingan antara perhitungan teoritis, data eksperimen dari literatur, dan simulasi RK4 juga diharapkan dapat menjadi referensi untuk penelitian atau pengembangan simulasi bandul fisis selanjutnya.
+
+\section{Landasan Teori}
+
+\subsection{Konsep Dinamika Rotasi}
+
+Dinamika rotasi merupakan cabang ilmu mekanika yang mempelajari gerak suatu benda ketika berputar terhadap sumbu tertentu serta hubungan antara gaya yang bekerja dengan perubahan gerak rotasi tersebut~\cite{halliday2014}. Berbeda dengan dinamika translasi yang membahas gerak benda berdasarkan perpindahan linear, dinamika rotasi berfokus pada besaran-besaran sudut, seperti perpindahan sudut, kecepatan sudut, percepatan sudut, torsi, dan momen inersia.
+
+Torsi merupakan ukuran kemampuan suatu gaya untuk menyebabkan benda berputar terhadap suatu titik atau sumbu rotasi:
+\begin{equation}
+\tau = r F \sin\theta
+\label{eq:torque}
+\end{equation}
+dengan $\tau$ torsi~(N·m), $r$ jarak antara titik tumpu dan titik kerja gaya~(m), $F$ besar gaya~(N), dan $\theta$ sudut antara vektor posisi dan gaya.
+
+Momen inersia menunjukkan ukuran kelembaman suatu benda terhadap perubahan gerak rotasinya~\cite{serway2018}. Untuk sistem partikel diskrit:
+\begin{equation}
+I = \sum_{i} m_i r_i^{2}
+\end{equation}
+sedangkan untuk benda tegar dengan distribusi massa kontinu:
+\begin{equation}
+I = \int r^{2}\, dm
+\end{equation}
+
+Hukum II Newton untuk gerak rotasi menyatakan:
+\begin{equation}
+\sum \tau = I \alpha = I \ddot{\theta}
+\label{eq:newton2rot}
+\end{equation}
+sehingga persamaan dinamika rotasi dapat dituliskan sebagai $\sum \tau = I \ddot{\theta}$.
+
+\subsection{Fenomena yang Diteliti: Gerak Osilasi Bandul Fisika}
+
+\subsubsection{Bandul Sederhana}
+
+Pemodelan bandul sederhana mengasumsikan benda sebagai partikel titik bermassa $m$ digantungkan pada tali tak bermassa sepanjang $L$, dengan pendekatan sudut kecil ($\sin\theta \approx \theta$). Periode ayunan bandul sederhana dinyatakan sebagai~\cite{tipler2008}:
+\begin{equation}
+T = 2\pi \sqrt{\frac{L}{g}}
+\end{equation}
+
+\subsubsection{Bandul Fisika}
+
+Bandul fisika didefinisikan sebagai sembarang benda tegar yang berayun bebas terhadap sumbu tetap horizontal yang tidak melewati pusat massanya~\cite{serway2018}. Periode osilasi bandul fisika dirumuskan sebagai:
+\begin{equation}
+T = 2\pi \sqrt{\frac{I}{mgd}}
+\label{eq:Tphys}
+\end{equation}
+dengan $I$ momen inersia terhadap titik tumpu, $m$ massa benda, $g$ percepatan gravitasi, dan $d$ jarak antara titik tumpu dan pusat massa.
+
+\subsection{Persamaan Matematis dan Derivasi Periode Bandul Fisika}
+
+Ketika benda disimpangkan sebesar sudut $\theta$ dari posisi kesetimbangan vertikal, gaya gravitasi $W = mg$ menghasilkan torsi pemulih:
+\begin{equation}
+\tau = -mgd\sin\theta
+\end{equation}
+Berdasarkan Hukum II Newton untuk rotasi~\cite{halliday2014}:
+\begin{equation}
+I\ddot{\theta} = -mgd\sin\theta
+\quad\Rightarrow\quad
+\ddot{\theta} + \frac{mgd}{I}\sin\theta = 0
+\label{eq:nolinear}
+\end{equation}
+Persamaan~\eqref{eq:nolinear} bersifat nonlinear. Untuk simpangan sudut kecil, $\sin\theta \approx \theta$, sehingga:
+\begin{equation}
+\ddot{\theta} + \frac{mgd}{I}\theta = 0
+\label{eq:linear}
+\end{equation}
+Ini adalah persamaan gerak harmonik sederhana dengan frekuensi sudut alami:
+\begin{equation}
+\omega = \sqrt{\frac{mgd}{I}}
+\end{equation}
+sehingga periode ayunan bandul fisika adalah:
+\begin{equation}
+T = 2\pi \sqrt{\frac{I}{mgd}}
+\label{eq:Tfinal}
+\end{equation}
+Dengan Teorema Sumbu Sejajar, $I = I_{\mathrm{CM}} + md^{2}$, sehingga:
+\begin{equation}
+T = 2\pi \sqrt{\frac{I_{\mathrm{CM}} + md^{2}}{mgd}}
+\label{eq:Tsteiner}
+\end{equation}
+
+\subsection{Teorema Sumbu Sejajar}
+
+Teorema Sumbu Sejajar (Parallel Axis Theorem) menyatakan~\cite{young2020}:
+\begin{equation}
+I = I_{\mathrm{CM}} + md^{2}
+\label{eq:steiner}
+\end{equation}
+dengan $I$ momen inersia terhadap sumbu putar baru, $I_{\mathrm{CM}}$ momen inersia terhadap sumbu pusat massa, $m$ massa total, dan $d$ jarak tegak lurus antara kedua sumbu sejajar.
+
+\subsubsection{Pembuktian}
+
+Misalkan pusat massa di titik asal $G(0,0)$ dan sumbu rotasi baru berjarak $d$. Untuk elemen massa $dm$ pada $(x',y')$:
+\begin{equation}
+r^{2} = r'^{2} - 2ax' - 2by' + d^{2}
+\end{equation}
+Integrasi menghasilkan:
+\begin{equation}
+I = \int r'^{2}\,dm - 2a\int x'\,dm - 2b\int y'\,dm + d^{2}\int dm
+\end{equation}
+Karena $\int x'\,dm = 0$ dan $\int y'\,dm = 0$ (definisi pusat massa), diperoleh:
+\begin{equation}
+I = I_{\mathrm{CM}} + md^{2}
+\end{equation}
+
+\subsubsection{Contoh pada Batang Homogen}
+
+Batang tipis homogen bermassa $m$ dan panjang $L$ memiliki $I_{\mathrm{CM}} = \frac{1}{12}mL^{2}$. Jika digantung pada salah satu ujung ($d = L/2$):
+\begin{equation}
+I = \frac{1}{12}mL^{2} + m\left(\frac{L}{2}\right)^{2} = \frac{1}{3}mL^{2}
+\end{equation}
+sehingga periode:
+\begin{equation}
+T = 2\pi\sqrt{\frac{2L}{3g}}
+\end{equation}
+
+\subsection{Penelitian Terdahulu}
+
+Palacios G\'{o}mez dan Villag\'{o}mez (2023) membahas eksperimen bandul fisika menggunakan batang kayu homogen $\sim$99,8~cm dan menunjukkan kesesuaian eksperimen--teori sekitar 4\%~\cite{palacios2023}. Salinas dkk.\ (2019) mendemonstrasikan teorema sumbu sejajar melalui smartphone~\cite{salinas2019}. Coramik dan \.{I}nan\c{c} (2023) menggunakan LEGO, Phyphox, dan Tracker untuk mengukur periode bandul fisika~\cite{coramik2023}.
+
+\section{Metodologi Penelitian}
+
+\subsection{Studi Literatur dan Pengumpulan Data}
+
+Data eksperimen pembanding diambil dari Kladivov\'{a} dan Mucha (2014)~\cite{kladivova2014}: 25 pasangan data posisi poros dan periode osilasi. Parameter fisik batang dan dua massa tambahan berbentuk washer ditentukan sebagai konfigurasi model simulasi. Posisi poros ($x_p$) menjadi variabel utama yang divariasikan.
+
+\subsection{Penentuan Parameter dan Perhitungan Awal}
+
+\subsubsection{Parameter Fisik}
+
+\begin{itemize}
+\item Batang: panjang $L = 0{,}600$~m, massa $m_b = 0{,}1840$~kg
+\item Washer 1: massa $m_1 = 0{,}0294$~kg, posisi $x_1 = 0{,}490$~m
+\item Washer 2: massa $m_2 = 0{,}0290$~kg, posisi $x_2 = 0{,}580$~m
+\item Gravitasi: $g = 9{,}80916$~m/s$^{2}$
+\end{itemize}
+
+\subsubsection{Massa Total dan Pusat Massa}
+
+\begin{equation}
+M = m_b + m_1 + m_2 = 0{,}2424~\mathrm{kg}
+\end{equation}
+\begin{equation}
+x_{\mathrm{CM}} = \frac{m_b(L/2) + m_1 x_1 + m_2 x_2}{M} = 0{,}356543~\mathrm{m}
+\end{equation}
+
+\subsubsection{Momen Inersia terhadap Pusat Massa}
+
+Setelah memperhitungkan kontribusi batang dan kedua washer serta penyesuaian teorema sumbu sejajar:
+\begin{equation}
+I_{\mathrm{CM}} = 0{,}00808637~\mathrm{kg\cdot m^{2}}
+\end{equation}
+
+\subsubsection{Momen Inersia terhadap Poros dan Periode Teoretis}
+
+\begin{equation}
+d = |x_{\mathrm{CM}} - x_p|, \qquad
+I_p = I_{\mathrm{CM}} + Md^{2}
+\end{equation}
+\begin{equation}
+T = 2\pi\sqrt{\frac{I_p}{Mgd}}
+\end{equation}
+
+\subsection{Implementasi Simulasi Python}
+
+\subsubsection{Metode Runge--Kutta Orde Empat (RK4)}
+
+Persamaan gerak nonlinier yang diselesaikan:
+\begin{equation}
+\frac{d^{2}\theta}{dt^{2}} = -\frac{Mgd}{I_p}\sin\theta
+\end{equation}
+dengan langkah waktu $dt = 0{,}002$~s. Hasil digunakan untuk menampilkan perubahan sudut terhadap waktu dan memperoleh periode simulasi.
+
+\subsubsection{Graphical User Interface (GUI)}
+
+GUI memungkinkan pengguna mengubah posisi poros, sudut awal, posisi dan massa washer. Hasil yang ditampilkan meliputi periode teoretis, periode RK4, momen inersia terhadap poros, jarak pusat massa--poros, grafik, serta visualisasi gerak bandul.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig3_1.png}}
+\caption{Tampilan dashboard simulasi bandul fisis pada posisi poros $0{,}170$~m.}
+\label{fig:dash170}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig3_2.png}}
+\caption{Tampilan dashboard simulasi bandul fisis pada posisi poros $0{,}251$~m.}
+\label{fig:dash251}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig3_3.png}}
+\caption{Tampilan dashboard simulasi bandul fisis pada posisi poros $0{,}550$~m.}
+\label{fig:dash550}
+\end{figure}
+
+\subsection{Pengolahan Data}
+
+Persentase kesalahan:
+\begin{equation}
+\mathrm{Error}(\%) = \left|\frac{T_{\mathrm{model}} - T_{\mathrm{jurnal}}}{T_{\mathrm{jurnal}}}\right|\times 100\%
+\end{equation}
+Root Mean Square Error:
+\begin{equation}
+\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(T_{\mathrm{model},i} - T_{\mathrm{eksperimen},i})^{2}}
+\end{equation}
+
+\section{Analisis dan Pembahasan}
+
+\subsection{Parameter dan Variabel Pemodelan}
+
+\begin{table}[htbp]
+\caption{Parameter Fisik Model Bandul Fisis}
+\label{tab:params}
+\centering
+\begin{tabular}{|l|c|l|c|}
+\hline
+\textbf{Parameter} & \textbf{Nilai} & \textbf{Parameter} & \textbf{Nilai} \\
+\hline
+Panjang batang ($L$) & $0{,}600$~m & Massa batang & $0{,}1840$~kg \\
+\hline
+Massa tambahan 1 ($m_1$) & $0{,}0294$~kg & Massa tambahan 2 ($m_2$) & $0{,}0290$~kg \\
+\hline
+Posisi massa 1 ($x_1$) & $0{,}490$~m & Posisi massa 2 ($x_2$) & $0{,}580$~m \\
+\hline
+Jari-jari batang & $0{,}006$~m & Jari-jari dalam washer & $0{,}006$~m \\
+\hline
+Jari-jari luar washer & $0{,}016$~m & Tinggi washer & $0{,}010$~m \\
+\hline
+Gravitasi ($g$) & $9{,}80916$~m/s$^{2}$ & Massa total ($M$) & $0{,}2424$~kg \\
+\hline
+Posisi pusat massa ($x_{\mathrm{CM}}$) & $0{,}356543$~m & $I_{\mathrm{CM}}$ & $0{,}00808637$~kg·m$^{2}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Posisi poros putar ($x_p$) menjadi variabel utama. Jarak $d = |x_{\mathrm{CM}} - x_p|$ dan $I_p = I_{\mathrm{CM}} + Md^{2}$. Simulasi RK4 untuk perbandingan periode menggunakan sudut awal $8^{\circ}$ dan $\dot{\theta}(0) = 0$.
+
+\subsection{Analisis Periode Osilasi terhadap Posisi Poros}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_1.png}}
+\caption{Grafik periode osilasi terhadap posisi poros putar.}
+\label{fig:period}
+\end{figure}
+
+Gambar~\ref{fig:period} memperlihatkan hubungan antara posisi poros putar ($x_p$) dan periode osilasi. Periode berubah terhadap posisi poros dan tidak linear. Kurva teori menunjukkan kenaikan tajam ketika poros mendekati pusat massa ($x_{\mathrm{CM}} \approx 0{,}356543$~m) karena torsi pemulih gravitasi mendekati nol. Titik eksperimen pada kedua sisi pusat massa berada relatif dekat dengan kurva teori. Rata-rata kesalahan absolut persentase RK4 terhadap data eksperimen sekitar $0{,}2976\%$.
+
+\subsection{Analisis Momen Inersia terhadap Kuadrat Jarak}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_2.png}}
+\caption{Grafik momen inersia terhadap kuadrat jarak poros dari pusat massa.}
+\label{fig:inertia}
+\end{figure}
+
+Gambar~\ref{fig:inertia} menunjukkan hubungan linear $I_p$ terhadap $d^{2}$, sesuai teorema sumbu sejajar $I_p = I_{\mathrm{CM}} + Md^{2}$. Gradien garis menunjukkan massa total sistem, sedangkan titik potong pada sumbu $I_p$ menunjukkan $I_{\mathrm{CM}}$. Titik eksperimen dekat dengan garis teori, menjadi bukti utama penerapan teorema sumbu sejajar.
+
+\subsection{Analisis Simpangan Sudut terhadap Waktu}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_3.png}}
+\caption{Grafik simpangan sudut terhadap waktu hasil simulasi RK4.}
+\label{fig:angle}
+\end{figure}
+
+Gambar~\ref{fig:angle} menunjukkan osilasi periodik pada $x_p = 0{,}170$~m dengan sudut awal $8^{\circ}$. Persamaan yang digunakan mengandung $\sin\theta$, sehingga tetap mempertahankan sifat nonlinier gerak bandul.
+
+\subsection{Analisis Persentase Kesalahan}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_4.png}}
+\caption{Grafik persentase kesalahan terhadap posisi poros.}
+\label{fig:error}
+\end{figure}
+
+Rata-rata kesalahan absolut persentase teori terhadap data eksperimen sekitar $0{,}3664\%$, sedangkan RK4 sekitar $0{,}2976\%$. Pada hasil teori, kesalahan terbesar sekitar $1{,}4852\%$ terjadi pada posisi poros $0{,}230$~m. Sebagian besar kesalahan berada di bawah $0{,}5\%$.
+
+\subsection{Analisis Root Mean Square Error (RMSE)}
+
+\begin{table}[htbp]
+\caption{Perbandingan Nilai RMSE Periode terhadap Data Eksperimen}
+\label{tab:rmse}
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Metode} & \textbf{Jumlah kuadrat selisih (s$^{2}$)} & \textbf{RMSE (s)} \\
+\hline
+Teoretis & $0{,}001104787$ & $0{,}006648$ \\
+\hline
+Simulasi RK4 & $0{,}000830235$ & $0{,}005763$ \\
+\hline
+\end{tabular}
+\end{table}
+
+RMSE RK4 lebih kecil dibandingkan RMSE teori, sejalan dengan rata-rata kesalahan absolut persentase ($0{,}2976\%$ vs $0{,}3664\%$).
+
+\subsection{Analisis Permukaan Tiga Dimensi Periode Osilasi}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.95\columnwidth]{figures/fig4_5.png}}
+\caption{Grafik permukaan 3D pengaruh posisi poros dan sudut awal terhadap periode.}
+\label{fig:3d}
+\end{figure}
+
+Gambar~\ref{fig:3d} diperoleh dari 225 kombinasi simulasi RK4 (25 posisi poros $\times$ 9 sudut awal: $2^{\circ}$, $5^{\circ}$, $8^{\circ}$, $12^{\circ}$, $16^{\circ}$, $20^{\circ}$, $25^{\circ}$, $40^{\circ}$, $60^{\circ}$). Pada sudut awal kecil, periode mendekati pendekatan sudut kecil; ketika sudut awal membesar, pengaruh nonlinier terlihat dan periode cenderung meningkat.
+
+\subsection{Verifikasi Hasil Simulasi Menggunakan MATLAB}
+
+MATLAB digunakan sebagai perangkat komputasi pembanding dengan parameter yang sama dan $dt = 0{,}002$~s.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_6.png}}
+\caption{Grafik periode terhadap posisi poros (MATLAB dan data pembanding).}
+\label{fig:mat_period}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_7.png}}
+\caption{Grafik error periode terhadap posisi poros untuk teori dan RK4 MATLAB.}
+\label{fig:mat_error}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_8.png}}
+\caption{Grafik momen inersia terhadap posisi poros.}
+\label{fig:mat_inertia}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_9.png}}
+\caption{Grafik sudut simpangan terhadap waktu hasil simulasi RK4 MATLAB.}
+\label{fig:mat_angle}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.9\columnwidth]{figures/fig4_10.png}}
+\caption{Grafik kecepatan sudut terhadap waktu hasil simulasi RK4 MATLAB.}
+\label{fig:mat_omega}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Evaluasi MAPE dan RMSE: Teoretis vs RK4 MATLAB}
+\label{tab:mat_eval}
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Parameter evaluasi} & \textbf{Teoretis} & \textbf{RK4 MATLAB} \\
+\hline
+MAPE & $0{,}366443505\%$ & $0{,}297577668\%$ \\
+\hline
+RMSE & $0{,}006647666$~s & $0{,}005762759$~s \\
+\hline
+\end{tabular}
+\end{table}
+
+RK4 MATLAB memberikan kecocokan yang lebih baik terhadap data eksperimen dibandingkan perhitungan teoretis untuk 25 posisi poros yang diuji.
+
+\section{Penutup}
+
+\subsection{Kesimpulan}
+
+\begin{enumerate}
+\item Penerapan teorema sumbu sejajar pada sistem bandul fisis menunjukkan hubungan linear $I_p = I_{\mathrm{CM}} + Md^{2}$. Perubahan posisi poros memengaruhi jarak pusat massa, momen inersia, dan periode osilasi. Ketika poros mendekati pusat massa, periode teoretis meningkat tajam.
+
+\item Simulasi numerik RK4 menggambarkan gerak osilasi berdasarkan persamaan gerak nonlinier dan memperlihatkan pengaruh variasi posisi poros serta sudut awal terhadap periode.
+
+\item Perbandingan terhadap 25 data eksperimen Kladivov\'{a} dan Mucha~\cite{kladivova2014} menghasilkan rata-rata persentase kesalahan $0{,}3664\%$ (teoretis) dan $0{,}2976\%$ (RK4), dengan RMSE $0{,}006648$~s (teoretis) dan $0{,}005763$~s (RK4). Simulasi RK4 memiliki penyimpangan lebih kecil terhadap data eksperimen.
+
+\item Simulasi berbasis Python dapat digunakan untuk menganalisis karakteristik bandul fisis serta memperlihatkan penerapan teorema sumbu sejajar.
+\end{enumerate}
+
+\subsection{Saran}
+
+Model simulasi dapat disempurnakan dengan mempertimbangkan gesekan poros, hambatan udara, dan ketidakpastian parameter fisik. Pengujian eksperimental langsung serta pengembangan fitur pengolahan data dan visualisasi pada program Python juga disarankan.
+
+\begin{thebibliography}{00}
+\bibitem{kladivova2014} M. Kladivov\'{a} and L. Mucha, ``Physical pendulum---a simple experiment can give comprehensive information about a rigid body,'' \textit{European Journal of Physics}, vol.~35, no.~2, Art.~no.~025018, 2014, doi: 10.1088/0143-0807/35/2/025018.
+
+\bibitem{halliday2014} D. Halliday, R. Resnick, and J. Walker, \textit{Fundamentals of Physics}, 10th~ed. Hoboken, NJ, USA: Wiley, 2014.
+
+\bibitem{serway2018} R. A. Serway and J. W. Jewett, \textit{Physics for Scientists and Engineers}, 10th~ed. Boston, MA, USA: Cengage Learning, 2018.
+
+\bibitem{tipler2008} P. A. Tipler and G. Mosca, \textit{Physics for Scientists and Engineers}, 6th~ed. New York, NY, USA: W. H. Freeman, 2008.
+
+\bibitem{young2020} H. D. Young and R. A. Freedman, \textit{University Physics with Modern Physics}, 15th~ed. New York, NY, USA: Pearson, 2020.
+
+\bibitem{palacios2023} J. Palacios G\'{o}mez and R. A. E. A. Villag\'{o}mez, ``The physical pendulum: An illustrative teaching laboratory example using a long rod,'' \textit{The Physics Teacher}, vol.~61, no.~1, pp.~76--78, Jan.~2023.
+
+\bibitem{salinas2019} I. Salinas, M. H. Gimenez, J. A. Monsoriu, and J. A. Sans, ``Demonstration of the parallel axis theorem through a smartphone,'' \textit{The Physics Teacher}, vol.~57, no.~5, pp.~340--341, May~2019, doi: 10.1119/1.5098929.
+
+\bibitem{coramik2023} M. Coramik and B. \.{I}nan\c{c}, ``A physical pendulum experiment with Lego, Phyphox and Tracker,'' \textit{Physics Education}, vol.~58, no.~5, Art.~no.~055014, 2023, doi: 10.1088/1361-6552/ace57d.
+\end{thebibliography}
+
+\end{document}
