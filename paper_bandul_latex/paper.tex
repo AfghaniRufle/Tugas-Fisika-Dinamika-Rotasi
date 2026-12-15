@@ -291,24 +291,20 @@ Root Mean Square Error:
 \caption{Parameter Fisik Model Bandul Fisis}
 \label{tab:params}
 \centering
-\begin{tabular}{|l|c|l|c|}
-\hline
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.20\columnwidth}p{0.27\columnwidth}p{0.20\columnwidth}@{}}
+\toprule
 \textbf{Parameter} & \textbf{Nilai} & \textbf{Parameter} & \textbf{Nilai} \\
-\hline
-Panjang batang ($L$) & $0{,}600$~m & Massa batang & $0{,}1840$~kg \\
-\hline
-Massa tambahan 1 ($m_1$) & $0{,}0294$~kg & Massa tambahan 2 ($m_2$) & $0{,}0290$~kg \\
-\hline
-Posisi massa 1 ($x_1$) & $0{,}490$~m & Posisi massa 2 ($x_2$) & $0{,}580$~m \\
-\hline
-Jari-jari batang & $0{,}006$~m & Jari-jari dalam washer & $0{,}006$~m \\
-\hline
-Jari-jari luar washer & $0{,}016$~m & Tinggi washer & $0{,}010$~m \\
-\hline
+\midrule
+Panjang ($L$) & $0{,}600$~m & Massa batang & $0{,}1840$~kg \\
+Washer 1 ($m_1$) & $0{,}0294$~kg & Washer 2 ($m_2$) & $0{,}0290$~kg \\
+Posisi $x_1$ & $0{,}490$~m & Posisi $x_2$ & $0{,}580$~m \\
+Jari-jari batang & $0{,}006$~m & R dalam washer & $0{,}006$~m \\
+R luar washer & $0{,}016$~m & Tinggi washer & $0{,}010$~m \\
 Gravitasi ($g$) & $9{,}80916$~m/s$^{2}$ & Massa total ($M$) & $0{,}2424$~kg \\
-\hline
-Posisi pusat massa ($x_{\mathrm{CM}}$) & $0{,}356543$~m & $I_{\mathrm{CM}}$ & $0{,}00808637$~kg·m$^{2}$ \\
-\hline
+Posisi $x_{\mathrm{CM}}$ & $0{,}356543$~m & $I_{\mathrm{CM}}$ & $0{,}00808637$~kg$\cdot$m$^{2}$ \\
+\bottomrule
 \end{tabular}
 \end{table}
 
@@ -433,6 +429,16 @@ RMSE & $0{,}006647666$~s & $0{,}005762759$~s \\
 \end{table}
 
 RK4 MATLAB memberikan kecocokan yang lebih baik terhadap data eksperimen dibandingkan perhitungan teoretis untuk 25 posisi poros yang diuji.
+
+\subsection{Penerapan pada Sistem Instrumentasi dan Pengukuran}
+
+Hasil pemodelan dan simulasi numerik bandul fisis pada penelitian ini dapat dijadikan dasar perancangan sistem instrumentasi dan pengukuran dinamika benda tegar secara eksperimental. Dalam aplikasi instrumentasi nyata, parameter periode osilasi maupun perubahan simpangan sudut terhadap waktu tidak lagi diamati secara manual menggunakan stopwatch, melainkan diakuisisi secara otomatis menggunakan transduser dan sistem akuisisi data berbasis mikrokontroler.
+
+Untuk mengukur karakteristik osilasi bandul fisis secara presisi, sensor posisi sudut seperti rotary encoder inkremental maupun potensiometer presisi rendah gesekan dapat dipasang pada sumbu poros putar untuk merekam profil simpangan sudut terhadap waktu secara kontinu. Sebagai alternatif untuk pengukuran periode osilasi saja tanpa membebani poros dengan gesekan mekanis tambahan, sensor optik (photogate) atau sensor efek Hall dapat ditempatkan di titik kesetimbangan vertikal guna mendeteksi waktu lintasan bandul secara non-kontak.
+
+Dari sisi pemrosesan sinyal, frekuensi pencuplikan (sampling rate) pada sistem akuisisi data harus diatur jauh lebih tinggi dibandingkan frekuensi alami osilasi bandul agar puncak simpangan serta titik potong nol dapat terekam tanpa distorsi fase maupun aliasing. Selain itu, penerapan tapis digital (digital filtering) atau mekanisme debouncing diperlukan untuk meredam derau listrik dari transduser sehingga data eksperimen yang dihasilkan memiliki tingkat presisi yang sebanding dengan hasil simulasi numerik.
+
+Lebih lanjut, selisih kecil antara hasil simulasi dan data eksperimen sebesar 0,2976\% hingga 0,3664\% dalam kajian ini menunjukkan pentingnya analisis ketidakpastian pengukuran dalam sistem instrumentasi. Pada implementasi perangkat keras, ketidakpastian tersebut umumnya bersumber dari toleransi pengukuran dimensi fisik batang dan massa tambahan (washer), resolusi pembacaan sensor sudut, serta momen gesek pada bantalan poros yang belum dimodelkan secara ideal. Dengan mengintegrasikan model simulasi numerik ke dalam perangkat lunak pemantauan, sistem instrumentasi tidak hanya berfungsi sebagai alat ukur, tetapi juga mampu melakukan kalibrasi dan validasi mandiri terhadap kelayakan mekanis perangkat uji secara waktu nyata.
 
 \section{Penutup}
 
